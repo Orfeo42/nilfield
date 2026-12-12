@@ -6,7 +6,7 @@
 
 It is importable as `github.com/Orfeo42/nilfield/analyzer` and distributed as a standalone binary.
 
-The module also carries two companion analyzers, `droppederr` and `slogfmt`, described under [Companion linters](#companion-linters). All three register as separate golangci-lint linters, under their own names, inside the one `custom-gcl` binary this repository publishes.
+The module also carries two companion analyzers, `droppederr` and `slogfmt`, described under [Companion linters](#companion-linters). All three register as separate golangci-lint linters, under their own names, inside the one `custom-gcl` binary a consumer builds with `golangci-lint custom`.
 
 ## Install
 
@@ -16,7 +16,7 @@ go install github.com/Orfeo42/nilfield/cmd/nilfield@latest
 
 Or download a prebuilt binary from a [GitHub release](https://github.com/Orfeo42/nilfield/releases).
 
-To run `nilfield` as a golangci-lint module plugin, download the prebuilt `custom-gcl-<os>-<arch>` asset for your platform from a [GitHub release](https://github.com/Orfeo42/nilfield/releases) — `linux`, `darwin` and `windows` (`.exe`), each on `amd64` and `arm64` — which pins golangci-lint v2.13.2. `custom-gcl_checksums.txt` in the same release carries their SHA-256 sums, so `sha256sum -c` verifies a download. Building your own with `golangci-lint custom` against the `.custom-gcl.yml` in this repository stays supported. See [`GOLANGCI-PLUGIN.md`](GOLANGCI-PLUGIN.md) for the plugin contract and configuration.
+To run `nilfield` as a golangci-lint module plugin, build a `custom-gcl` binary with `golangci-lint custom` against a `.custom-gcl.yml` naming the golangci-lint version and this module — `module: github.com/Orfeo42/nilfield`, a `version:`, and `import: github.com/Orfeo42/nilfield/plugin` (required because the registering package is not the module root). The `.custom-gcl.yml` checked into this repository is a working example. The produced `custom-gcl` binary is what lints; a stock `golangci-lint` fails with `plugin "nilfield" not found`. See [`GOLANGCI-PLUGIN.md`](GOLANGCI-PLUGIN.md) for the plugin contract and configuration.
 
 ## Run
 
@@ -179,7 +179,7 @@ Only package-level `slog.Xxx` calls are in scope; a call on a `*slog.Logger` val
 
 ## License
 
-The analyzer source in this repository is MIT-licensed, see [`LICENSE`](LICENSE). The published `custom-gcl-<os>-<arch>` release assets statically link golangci-lint (GPL-3.0) with this plugin and are distributed under GPL-3.0, see [`NOTICE.md`](NOTICE.md).
+The analyzer source in this repository is MIT-licensed, see [`LICENSE`](LICENSE). Nothing GPL-licensed is distributed from here: a `custom-gcl` binary built by a consumer with `golangci-lint custom` statically links this MIT-licensed code with golangci-lint (GPL-3.0), and `NOTICE.md` explains what that means for redistributing such a binary, see [`NOTICE.md`](NOTICE.md).
 
 ## Development
 
