@@ -2,7 +2,7 @@
 
 `nilfield` reports one hazard class: a nil pointer or a nil interface being dereferenced. This document records what the analyzer reports, the mechanism behind each capability, and what was deliberately left out of scope and why.
 
-The corpus in `analyzer/testdata/src/nilcases` is the yardstick. It holds 43 hazard cases across 47 hazard sites, all covered, plus 13 cases marked out of scope and 16 safe cases that must stay silent. `TestCorpus` turns every marker into a subtest and logs the coverage figure on every run; as of 2026-09-02 it reads `nilfield fully covers 43 of 43 hazard cases (47 of 47 hazard sites)`, with zero false positives, and `go test ./...` is green.
+The corpus in `analyzer/testdata/src/nilcases` is the yardstick. It holds 45 hazard cases across 47 hazard sites, all covered, plus 13 cases marked out of scope and 18 safe cases that must stay silent. `TestCorpus` turns every marker into a subtest and logs the coverage figure on every run; as of 2026-12-30 it reads `nilfield fully covers 45 of 45 hazard cases (47 of 47 hazard sites)`, with zero false positives, and `go test ./...` is green.
 
 ## What the analyzer does
 

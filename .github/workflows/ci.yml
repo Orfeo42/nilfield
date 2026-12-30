@@ -14,7 +14,7 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version-file: go.mod
+          go-version: "1.25"
           cache: true
 
       - name: Check formatting
@@ -38,10 +38,44 @@ jobs:
       - name: Lint
         uses: golangci/golangci-lint-action@v8
         with:
-          version: v2.13.2
+          version: v2.14.0
 
       - name: nilfield on its own source
         continue-on-error: true
         run: |
           go build -o /tmp/nilfield ./cmd/nilfield
           /tmp/nilfield ./...
+
+  # With an x/tools older than the Go in use, `go vet -vettool` can exit 0
+  # despite findings, so check both ways of running it on current Go.
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: true
+
+      - name: Build
+        run: go build -o /tmp/nilfield ./cmd/nilfield
+
+      - name: Reports a nil dereference and fails
+        run: |
+          mkdir /tmp/smoke && cd /tmp/smoke
+          go mod init smoke
+          printf 'package smoke\n\ntype T struct{ N int }\n\nfunc F() int {\n\tvar p *T\n\n\treturn p.N\n}\n' > smoke.go
+
+          expect_finding() {
+            if out=$("$@" 2>&1); then
+              echo "expected a non-zero exit: $*"
+              echo "$out"
+              exit 1
+            fi
+            echo "$out"
+            grep -q 'p is nil here' <<< "$out"
+          }
+
+          expect_finding /tmp/nilfield ./...
+          expect_finding go vet -vettool=/tmp/nilfield ./...
