@@ -14,7 +14,15 @@ The `droppederr` and `slogfmt` linters that used to ship in this module now live
 go install github.com/Orfeo42/nilfield/cmd/nilfield@latest
 ```
 
+Or pin it as a tool in your own `go.mod` and run it with `go tool nilfield ./...`:
+
+```sh
+go get -tool github.com/Orfeo42/nilfield/cmd/nilfield@latest
+```
+
 Or download a prebuilt binary from a [GitHub release](https://github.com/Orfeo42/nilfield/releases).
+
+golangci-lint plugin support was removed in v0.0.7; v0.0.6 is the last version that has the `plugin` package. Run `nilfield` next to golangci-lint instead. It does not read `//nolint` comments.
 
 ## Run
 
@@ -35,7 +43,9 @@ Every finding is reported and the intended gate is zero findings; there is no ba
 | --- | --- |
 | `-exclude-paths` | Comma-separated path fragments. A file whose slash-normalized path contains one of them is never reported; `_test.go` files are always skipped. |
 
-There is no other flag. Nothing in the analyzer is keyed on a package path or a function name: every cross-function property it needs is derived from the callee's own body and carried as an analysis fact, so it works across packages with no annotations and no configuration beyond the exclude list.
+The analysis driver adds its own flags. `-test=false` skips loading test packages, which `nilfield` never reports on, so it is faster and does not fail when generated test code is missing.
+
+`nilfield` itself has no other flag. Nothing in the analyzer is keyed on a package path or a function name: every cross-function property it needs is derived from the callee's own body and carried as an analysis fact, so it works across packages with no annotations and no configuration beyond the exclude list.
 
 ## What is reported
 
