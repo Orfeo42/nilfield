@@ -16,8 +16,6 @@ go install github.com/Orfeo42/nilfield/cmd/nilfield@latest
 
 Or download a prebuilt binary from a [GitHub release](https://github.com/Orfeo42/nilfield/releases).
 
-To run `nilfield` as a golangci-lint module plugin, build a `custom-gcl` binary with `golangci-lint custom` against a `.custom-gcl.yml` naming the golangci-lint version and this module — `module: github.com/Orfeo42/nilfield`, a `version:`, and `import: github.com/Orfeo42/nilfield/plugin` (required because the registering package is not the module root). The `.custom-gcl.yml` checked into this repository is a working example. The produced `custom-gcl` binary is what lints; a stock `golangci-lint` fails with `plugin "nilfield" not found`. See [`GOLANGCI-PLUGIN.md`](GOLANGCI-PLUGIN.md) for the plugin contract and configuration.
-
 ## Run
 
 ```sh
@@ -107,11 +105,10 @@ An out-of-scope case fails its own subtest if the analyzer reports anything insi
 ## Documents
 
 - [`REQUIREMENTS.md`](REQUIREMENTS.md), the scope and design record: what the analyzer reports, the mechanism behind each capability, and what was deliberately excluded and why.
-- [`GOLANGCI-PLUGIN.md`](GOLANGCI-PLUGIN.md), an evaluation of shipping this as a golangci-lint module plugin: what the contract requires, what it costs consumers, and the recommendation.
 
 ## License
 
-The analyzer source in this repository is MIT-licensed, see [`LICENSE`](LICENSE). Nothing GPL-licensed is distributed from here: a `custom-gcl` binary built by a consumer with `golangci-lint custom` statically links this MIT-licensed code with golangci-lint (GPL-3.0), and `NOTICE.md` explains what that means for redistributing such a binary, see [`NOTICE.md`](NOTICE.md).
+MIT, see [`LICENSE`](LICENSE).
 
 ## Development
 

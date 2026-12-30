@@ -1,7 +1,0 @@
-version: v2.14.0
-name: custom-gcl
-destination: .cache
-plugins:
-  - module: 'github.com/Orfeo42/nilfield'
-    path: .
-    import: 'github.com/Orfeo42/nilfield/plugin'
