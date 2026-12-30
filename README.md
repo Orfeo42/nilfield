@@ -43,7 +43,7 @@ Every finding is reported and the intended gate is zero findings; there is no ba
 | --- | --- |
 | `-exclude-paths` | Comma-separated path fragments. A file whose slash-normalized path contains one of them is never reported; `_test.go` files are always skipped. |
 
-The analysis driver adds its own flags. `-test=false` skips loading test packages, which `nilfield` never reports on, so it is faster and does not fail when generated test code is missing.
+The analysis driver adds its own flags. When `nilfield` runs directly or through `go tool`, `-test=false` skips loading test packages, which `nilfield` never reports on, so it is faster and does not fail when generated test code is missing.
 
 `nilfield` itself has no other flag. Nothing in the analyzer is keyed on a package path or a function name: every cross-function property it needs is derived from the callee's own body and carried as an analysis fact, so it works across packages with no annotations and no configuration beyond the exclude list.
 
@@ -101,7 +101,7 @@ Everything the analyzer knows about another function is derived from that functi
 
 ## Corpus and coverage
 
-`analyzer/testdata/src/nilcases` is a corpus of the ways a nil value reaches a fault in Go, deliberately wider than this analyzer's scope. It holds 45 in-scope hazard cases across 47 sites, all covered; 13 cases marked out of scope; and 16 safe cases that must stay silent. `TestCorpus` turns every marker into a subtest.
+`analyzer/testdata/src/nilcases` is a corpus of the ways a nil value reaches a fault in Go, deliberately wider than this analyzer's scope. It holds 45 in-scope hazard cases across 47 sites, all covered; 13 cases marked out of scope; and 18 safe cases that must stay silent. `TestCorpus` turns every marker into a subtest.
 
 The suite is green: `go test ./...` passes, and the coverage subtest logs:
 
@@ -126,4 +126,4 @@ MIT, see [`LICENSE`](LICENSE).
 go test ./...
 ```
 
-Tagging `v*` builds linux, darwin and windows binaries for amd64 and arm64 via GoReleaser. CI runs gofmt, `go vet`, `go build`, `go test -race` and golangci-lint on every push and pull request; `.golangci.yml` lints this repo's own Go source.
+Tagging `v*` builds linux, darwin and windows binaries for amd64 and arm64 via GoReleaser. CI runs gofmt, `go vet`, `go build`, `go test -race` and golangci-lint on every push and pull request, and checks the standalone and `go vet -vettool` modes on the current stable Go; `.golangci.yml` lints this repo's own Go source.

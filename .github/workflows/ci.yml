@@ -14,7 +14,7 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version-file: go.mod
+          go-version: "1.25"
           cache: true
 
       - name: Check formatting
@@ -46,8 +46,8 @@ jobs:
           go build -o /tmp/nilfield ./cmd/nilfield
           /tmp/nilfield ./...
 
-  # A binary built with an older Go or x/tools can stop reporting on newer Go
-  # code without failing, so check both ways of running it on current Go.
+  # With an x/tools older than the Go in use, `go vet -vettool` can exit 0
+  # despite findings, so check both ways of running it on current Go.
   smoke:
     runs-on: ubuntu-latest
     steps:
